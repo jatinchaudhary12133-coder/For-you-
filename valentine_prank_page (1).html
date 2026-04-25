@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#ff4d6d,#ff758c,#ffb3c1);
+        overflow:hidden;
+        color:white;
+        text-align:center;
+    }
+    .container{
+        background:rgba(255,255,255,0.15);
+        padding:30px;
+        border-radius:20px;
+        backdrop-filter:blur(10px);
+        box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        width:90%;
+        max-width:500px;
+        position:relative;
+    }
+    h1{font-size:2rem;margin-bottom:20px;}
+    button{
+        padding:12px 25px;
+        border:none;
+        border-radius:30px;
+        font-size:18px;
+        cursor:pointer;
+        margin:10px;
+        transition:0.3s;
+        position:relative;
+    }
+    #yesBtn{background:#ff1744;color:white;}
+    #noBtn{background:white;color:#ff1744;position:absolute;}
+    #message{
+        display:none;
+        font-size:2rem;
+        animation:fadeIn 1s ease-in-out;
+    }
+    .kiss{
+        font-size:4rem;
+        animation:bounce 1s infinite;
+    }
+    @keyframes fadeIn{
+        from{opacity:0;transform:scale(0.5);}
+        to{opacity:1;transform:scale(1);}
+    }
+    @keyframes bounce{
+        0%,100%{transform:translateY(0);}
+        50%{transform:translateY(-15px);}
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="mainBox">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😅</button>
+
+    <div id="message">
+        <h1>Mai janta tha tum mujhse pyaar karti ho ❤️</h1>
+        <div class="kiss">😘</div>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const message = document.getElementById('message');
+const mainBox = document.getElementById('mainBox');
+
+function moveNoButton(){
+    const containerRect = mainBox.getBoundingClientRect();
+    const maxX = containerRect.width - 100;
+    const maxY = containerRect.height - 50;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+}
+
+noBtn.addEventListener('mouseover', moveNoButton);
+noBtn.addEventListener('click', moveNoButton);
+
+yesBtn.addEventListener('click', () => {
+    document.querySelector('h1').style.display = 'none';
+    yesBtn.style.display = 'none';
+    noBtn.style.display = 'none';
+    message.style.display = 'block';
+});
+</script>
+
+</body>
+</html>
